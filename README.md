@@ -29,6 +29,10 @@ Neither the build nor the running website requires the copied AJ-Portfolio or De
 
 ## Publish
 
+Cloudflare Workers is configured in [wrangler.jsonc](./wrangler.jsonc). In Workers Builds, use project name `jaiswal-llc`, build command `npm run build`, deploy command `npx wrangler deploy`, and repository root `/`. No environment variables are required. Commit and push the configuration and updated build script before deploying from GitHub.
+
+The build creates `dist/` containing only public website files. Deploy locally with `npm run build` followed by `npx wrangler deploy`. The root HTML is also regenerated for direct local preview. Generated output and Wrangler state are ignored by Git.
+
 Upload [index.html](./index.html), [styles.css](./styles.css), [site.js](./site.js), [logo.png](./logo.png), [abhishek-jaiswal.jpg](./abhishek-jaiswal.jpg) and the [assets folder](./assets/) to any static host. No backend is required. Contact links open the visitor’s email or phone app. Google Fonts requires internet access; system-font fallbacks are provided.
 
 ## Validation

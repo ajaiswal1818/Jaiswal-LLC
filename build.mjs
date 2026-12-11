@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
 const templates = readFileSync('content/templates.html', 'utf8').trimEnd();
 const skills = readFileSync('content/skills.html', 'utf8').trimEnd();
 const recognition = readFileSync('content/recognition.html', 'utf8').trimEnd();
@@ -45,4 +45,10 @@ writeFileSync('index.html', `<!doctype html>
 </main><footer class="wrap footer"><p>© ${new Date().getFullYear()} Jaiswal LLC · Abhishek Jaiswal</p><a href="#top">Back to top ↑</a></footer>
 <dialog id="case-dialog" aria-labelledby="case-title"><button id="close-dialog" aria-label="Close case study">✕</button><div id="case-content"></div></dialog>${templates}
 </body></html>`);
-console.log('Built index.html with 8 complete source case studies, 6 experience cards and 8 lab projects.');
+// Publish only public website files, never source content or build scripts.
+rmSync('dist', { recursive: true, force: true });
+mkdirSync('dist/assets', { recursive: true });
+for (const file of ['index.html', 'styles.css', 'site.js', 'logo.png', 'abhishek-jaiswal.jpg', 'assets/portrait.png', 'assets/Abhishek-Jaiswal-CV.pdf']) {
+  copyFileSync(file, `dist/${file}`);
+}
+console.log('Built index.html and dist/ for Cloudflare Workers Static Assets.');
