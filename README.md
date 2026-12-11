@@ -29,9 +29,30 @@ Neither the build nor the running website requires the copied AJ-Portfolio or De
 
 ## Publish
 
-Cloudflare Workers is configured in [wrangler.jsonc](./wrangler.jsonc). In Workers Builds, use project name `jaiswal-llc`, build command `npm run build`, deploy command `npx wrangler deploy`, and repository root `/`. No environment variables are required. Commit and push the configuration and updated build script before deploying from GitHub.
+Cloudflare Workers serves this portfolio through Static Assets, configured in [wrangler.jsonc](./wrangler.jsonc). No Worker script, backend, or environment variables are required. Use Node.js 22 or later for Wrangler.
 
-The build creates `dist/` containing only public website files. Deploy locally with `npm run build` followed by `npx wrangler deploy`. The root HTML is also regenerated for direct local preview. Generated output and Wrangler state are ignored by Git.
+Install dependencies, authenticate with your Cloudflare account, and deploy:
+
+```sh
+npm install
+npx wrangler login
+npm run deploy
+```
+
+Wrangler runs the build automatically before preview or deployment. The build creates `dist/` containing only public website files and regenerates the root HTML for direct local preview. Generated output and Wrangler state are ignored by Git.
+
+To preview with the Workers runtime, run `npm run dev:worker` and open the local URL printed by Wrangler. Run `npm run deploy:check` to validate deployment without publishing. A successful deployment prints the public `workers.dev` URL.
+
+For automatic deployment from GitHub, commit and push the setup, then connect this repository under Cloudflare **Workers & Pages → Create application → Import a repository**. Use:
+
+| Setting | Value |
+| --- | --- |
+| Worker name | `jaiswal-llc` |
+| Root directory | Repository root (`/`) |
+| Build command | Leave blank (Wrangler runs the build) |
+| Deploy command | `npm run deploy` |
+
+For a custom domain, open the deployed Worker's **Settings → Domains & Routes → Add → Custom Domain** and enter your domain managed in Cloudflare.
 
 Upload [index.html](./index.html), [styles.css](./styles.css), [site.js](./site.js), [logo.png](./logo.png), [abhishek-jaiswal.jpg](./abhishek-jaiswal.jpg) and the [assets folder](./assets/) to any static host. No backend is required. Contact links open the visitor’s email or phone app. Google Fonts requires internet access; system-font fallbacks are provided.
 
