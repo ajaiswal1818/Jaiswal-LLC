@@ -1,12 +1,8 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
-const original = readFileSync('AJ-Portfolio/index.html', 'utf8');
-const consulting = readFileSync('Designtech-CAD-Services/index.html', 'utf8');
-const templates = original.match(/<template id="case-[\s\S]*?<\/template>/g).join('\n');
-const skills = original.match(/<p><strong>Languages:<\/strong>[\s\S]*?<p><strong>Spoken languages:[\s\S]*?<\/p>/)[0];
-const recognition = original.match(/<a class="row" href="https:\/\/codeforces[\s\S]*?<\/details>/)[0].replace('</details>', '').replace(/<div class="row"><span>AWS Storage<\/span><span>Certification \/ Jun 2025<\/span><\/div>/, '<a class="row" href="https://www.coursera.org/account/accomplishments/verify/0CDH2M6QXYVZ" target="_blank" rel="noopener"><span>AWS Storage ↗</span><span>Certification / Jun 2025</span></a>');
-const capabilities = consulting.match(/<div class="capabilities">([\s\S]*?)<\/div>/)[1];
-mkdirSync('assets', { recursive: true });
-copyFileSync('AJ-Portfolio/Abhishek_Jaiswal_CV.pdf', 'assets/Abhishek-Jaiswal-CV.pdf');
+import { readFileSync, writeFileSync } from 'node:fs';
+const templates = readFileSync('content/templates.html', 'utf8').trimEnd();
+const skills = readFileSync('content/skills.html', 'utf8').trimEnd();
+const recognition = readFileSync('content/recognition.html', 'utf8').trimEnd();
+const capabilities = readFileSync('content/capabilities.html', 'utf8').trimEnd();
 const experiences = [
  ['novo', '✦', 'Novo Nordisk', 'AI Engineer · Contract', 'Sep 2026 — present', 'Research agents, verified knowledge and answers with evidence.'],
  ['bellance', '◈', 'Bellance OS', 'Founder & solo engineer', 'Jul — Sep 2026', 'From billing history to recommendations with measurable revenue.'],

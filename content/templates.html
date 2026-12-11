@@ -1,0 +1,127 @@
+<template id="case-novo">
+  <p class="c-meta">AI Engineer (contract) · Novo Nordisk · Sep 2026 – present · Remote</p>
+  <h2 class="c-title">A research ecosystem that answers with receipts</h2>
+  <p class="c-lede">An end-to-end system for market researchers: an agent to do the research, a governed store for what gets verified, an index over that store, and a dashboard with a chatbot that answers from the web and from internal documents in under 30 seconds.</p>
+  <div class="c-stats"><div><b>&lt; 30s</b><span>per curated answer</span></div><div><b>Web + internal</b><span>searched on every query</span></div><div><b>Cited</b><span>verified link or internal path</span></div></div>
+  <h3>The problem</h3>
+  <p>Market researchers work across public medical literature and internal research. Answers are only useful if a researcher can trace them back to a source, whether that's a public paper or an internal document.</p>
+  <h3>What I'm building</h3>
+  <ol class="c-steps">
+    <li><b>Research agent.</b> A chat platform where researchers run medical research and work through internal material with an agent.</li>
+    <li><b>Verified store.</b> Files a researcher has checked are saved to SharePoint, so only reviewed material flows downstream.</li>
+    <li><b>Dynamic document index.</b> A Qdrant index built over that collection, with metadata filtering and a hybrid retrieval approach, updated as the collection grows.</li>
+    <li><b>Dashboard.</b> Built on the information in the verified collection.</li>
+    <li><b>Dashboard chatbot.</b> Runs a live internet search and a search over the internal index, then curates one answer per query within 30 seconds, with verified links or paths to internal documents.</li>
+  </ol>
+  <h3>Design principles</h3>
+  <ul class="c-notes">
+    <li><b>Verification is the gate, not an afterthought.</b> Only files a researcher has verified are indexed, so the chatbot's internal answers inherit that trust.</li>
+    <li><b>Hybrid retrieval with metadata filters.</b> Scientific and internal documents mix exact terms with conceptual questions, so a single retrieval mode leaves gaps; filters keep results scoped.</li>
+    <li><b>Citations are mandatory.</b> Every answer points to a URL or an internal path, so a researcher can check it in one click.</li>
+  </ul>
+  <div class="c-tags"><span>AI agents</span><span>RAG</span><span>Qdrant</span><span>Hybrid retrieval</span><span>SharePoint</span><span>Live web search</span></div>
+</template>
+<template id="case-bellance">
+  <p class="c-meta">Founder &amp; solo engineer · Bellance OS · Jul – Sep 2026 · Remote</p>
+  <h2 class="c-title">A salon intelligence platform that proves its own value</h2>
+  <p class="c-lede">A multi-tenant platform for salons that learns which services go together at each outlet, recommends only what has worked before, and records the revenue each recommendation actually produced. Built and shipped solo to a pilot outlet.</p>
+  <div class="c-stats"><div><b>~2,100</b><span>CI-gated tests</span></div><div><b>₹330K+</b><span>recoverable leakage found</span></div><div><b>4 months</b><span>of real salon data analysed</span></div></div>
+  <h3>The problem</h3>
+  <p>Salons leak revenue they can't see. Generic "customers also bought" advice doesn't hold across outlets, and owners won't act on suggestions they can't see paying off.</p>
+  <h3>What I built</h3>
+  <ol class="c-steps">
+    <li><b>Platform.</b> A TypeScript monorepo with a tRPC API, recommendation engine, WhatsApp rail, POS and a React PWA, over a two-store PostgreSQL architecture, on containerized staging.</li>
+    <li><b>Service-relationship graph.</b> Built per outlet from billing history, learning co-purchase and adoption patterns, and surfacing only pairings with historically proven lift.</li>
+    <li><b>Owner approval.</b> Recommendations go to the owner first; nothing reaches a client without their sign-off.</li>
+    <li><b>Intervention-outcome ledger.</b> An append-only ledger that attributes measured revenue to every recommendation.</li>
+  </ol>
+  <h3>Design principles</h3>
+  <ul class="c-notes">
+    <li><b>Per-outlet, not global.</b> Each salon's clientele is different, so the graph is learned per outlet.</li>
+    <li><b>Proven lift only.</b> A pairing has to have worked historically before it's suggested, which keeps recommendations few and credible.</li>
+    <li><b>Append-only ledger.</b> Outcomes are recorded, never edited, so the revenue story can be audited.</li>
+    <li><b>Adversarial AI workflow.</b> I built and audited the codebase with a multi-agent setup: an architect, an adversarial challenger and a security auditor.</li>
+  </ul>
+  <div class="c-tags"><span>TypeScript</span><span>tRPC</span><span>React PWA</span><span>PostgreSQL</span><span>Multi-tenant</span><span>Recommendation engine</span><span>WhatsApp</span></div>
+</template>
+<template id="case-knowl">
+  <p class="c-meta">Founding Engineer · Knowl · Nov 2025 – Jan 2026 · Bengaluru</p>
+  <h2 class="c-title">An AI-native backend at a million requests a day</h2>
+  <p class="c-lede">As founding engineer I owned the whole path: what the API promised, where it ran, and what happened when a model call was slow, wrong, or down.</p>
+  <div class="c-stats"><div><b>1M+</b><span>API requests / day</span></div><div><b>+45%</b><span>detection accuracy</span></div><div><b>EC2 + GKE</b><span>hybrid cloud</span></div></div>
+  <h3>Contracts first</h3>
+  <p>A FastAPI gateway with Pydantic-validated contracts at the edge of every service, across a reactive microservice architecture on hybrid AWS EC2 and GKE. Validating at the boundary means a malformed request dies in microseconds instead of surfacing as a confusing model output four services later.</p>
+  <h3>Holding the line under load</h3>
+  <p>Redis-backed rate limiting and throttling in front of the expensive paths, tuned against P95 rather than averages, because the tail is what takes a service down.</p>
+  <h3>The agent that reasons, then falls back</h3>
+  <p>An autonomous agent that infers a user's preferred communication language from their name: LLM reasoning and demographic knowledge first, then a multi-strategy fallback ladder when confidence is low. Prompt engineering on the reasoning step lifted accuracy by 45%.</p>
+  <h3>Trade-offs</h3>
+  <ul class="c-notes">
+    <li><b>Two deployment stories.</b> Hybrid EC2 + GKE kept stateful services on predictable instances while bursty agent workers scaled on Kubernetes.</li>
+    <li><b>Visible, bounded failure.</b> Rejecting a request early beats degrading every request in flight.</li>
+    <li><b>Uncertain is fine, silently wrong is not.</b> LLM reasoning is slower and pricier than a classifier; it earns its place because the fallback ladder catches the low-confidence tail.</li>
+  </ul>
+  <div class="c-tags"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>Redis</span><span>AWS EC2</span><span>GKE</span><span>LLM agents</span></div>
+</template>
+<template id="case-vmware">
+  <p class="c-meta">Member of Technical Staff 2 · VMware / Arista, VeloCloud SD-WAN · Jul 2021 – Oct 2025 · Bengaluru</p>
+  <h2 class="c-title">Seeing 200,000 edge devices at once</h2>
+  <p class="c-lede">Four years building core features in C and C++ for a production SD-WAN platform used by enterprise customers at scale: appliances with limited memory, production C, and no tolerance for anything that slows packet forwarding.</p>
+  <div class="c-stats"><div><b>200K+</b><span>edge devices with live visibility</span></div><div><b>10K+</b><span>malicious attempts blocked / month</span></div><div><b>5 → 90%</b><span>legacy C test coverage</span></div></div>
+  <h3>Interface tracking, from the kernel up</h3>
+  <p>Comprehensive network interface tracking with real-time and historical statistics, extracting data directly from the kernel and exposing it in user-facing dashboards. Before this, support was guessing when a customer link degraded.</p>
+  <h3>Advanced Threat Protection</h3>
+  <p>Delivered ATP on VCE Edge devices using Webroot capabilities, integrating IDS/IPS, threat intelligence and URL filtering, mitigating 10,000+ malicious connection attempts a month.</p>
+  <h3>IPv6 DHCP Prefix Delegation</h3>
+  <p>Designed and implemented dynamic IPv6 prefix allocation for remote sites across large SD-WAN deployments, giving customers globally routable addressing with zero NAT.</p>
+  <h3>Latency visualisation</h3>
+  <p>A platform to measure and visualise packet-processing latency across internal functions, turning performance debugging from guesswork into a graph.</p>
+  <h3>Tests, and what they unlocked</h3>
+  <p>Led the introduction of a unit testing framework into legacy C code, taking coverage from 5% to 90% and enabling full CI automation. It meant months of refactoring code nobody wanted to touch, and it's what finally let CI gate a release.</p>
+  <div class="c-tags"><span>C</span><span>C++</span><span>Linux kernel</span><span>TCP/IP</span><span>IPv6</span><span>IDS/IPS</span><span>SD-WAN</span><span>CI</span></div>
+</template>
+<template id="case-podcast">
+  <p class="c-meta">Side project · May – Jun 2026</p>
+  <h2 class="c-title">Document Podcast: papers you can listen to</h2>
+  <p class="c-lede">Turns scientific documents into natural, two-speaker podcasts in English and Danish.</p>
+  <div class="c-stats"><div><b>2</b><span>speakers per episode</span></div><div><b>EN + DA</b><span>languages</span></div></div>
+  <h3>The hard part: long-form consistency</h3>
+  <p>Short dialogues are easy; a long conversation drifts, repeats itself and can change voice between audio chunks. I tackled it with staged script generation, repetition checks, and voice continuity across audio chunks.</p>
+  <h3>Stack</h3>
+  <p>Python and FastAPI, OpenAI for the script, and Cartesia for text-to-speech. An earlier local-first version ran entirely on Apple Silicon with MLX inference (Qwen3 4B), scholarly retrieval, an LLM quality gate and Kokoro TTS.</p>
+  <div class="c-tags"><span>Python</span><span>FastAPI</span><span>OpenAI</span><span>Cartesia TTS</span><span>MLX</span></div>
+  <p class="c-links"><a class="btn dark" href="https://document-podcast.onrender.com/" target="_blank" rel="noopener">Try it live ↗</a></p>
+</template>
+<template id="case-bench">
+  <p class="c-meta">Field notes · Local AI</p>
+  <h2 class="c-title">Local AI's real bottleneck is memory</h2>
+  <p class="c-lede">I benchmarked the same coding prompt on Qwen3.5 4B and 9B models on a 16GB Mac Mini, with and without Apple's MLX backend.</p>
+  <div class="c-stats"><div><b>13.13</b><span>tok/s without MLX</span></div><div><b>27.71</b><span>tok/s with MLX</span></div><div><b>~2.1×</b><span>faster, 4m39s → 1m43s</span></div></div>
+  <h3>What I found</h3>
+  <p>Runtime optimisation mattered nearly as much as model size. And as a project grew, generation slowed and the model lost track of earlier context. The cause wasn't the model, it was the KV cache eating memory as context filled. A smaller model with headroom can beat a bigger one on real work.</p>
+  <p class="c-links">
+    <a class="btn" href="https://www.linkedin.com/posts/abhijaiswal18_ai-llm-ollama-ugcPost-7466018590115262464-5kxm/" target="_blank" rel="noopener">Benchmark post ↗</a>
+    <a class="btn" href="https://www.linkedin.com/posts/abhijaiswal18_ai-localai-llm-share-7475772170476879873-HkCK/" target="_blank" rel="noopener">Memory essay ↗</a>
+  </p>
+</template>
+<template id="case-ushur">
+  <p class="c-meta">Software Developer Intern · Ushur · Dec 2019, May – Jun 2020 · Bengaluru</p>
+  <h2 class="c-title">Tracing and tooling for microservices</h2>
+  <p class="c-lede">Two internship stints on developer tooling for a microservice platform.</p>
+  <h3>Distributed tracing agent (Dec 2019)</h3>
+  <p>A Java-based agent that traces the whole chain of events in complex interactions between microservices. It used Javassist for bytecode manipulation and was integrated with Jaeger to show call flows visually.</p>
+  <h3>Dynamic bean injection API (May – Jun 2020)</h3>
+  <p>A RESTful Spring Boot API that injects beans matching the class name given in the payload, integrated with the ELK stack for centralised logging to help identify problems in the application.</p>
+  <div class="c-tags"><span>Java</span><span>Spring Boot</span><span>Javassist</span><span>Jaeger</span><span>ELK</span></div>
+</template>
+<template id="case-iit">
+  <p class="c-meta">B.Tech, Computer Science &amp; Engineering · 2017 – 2021</p>
+  <h2 class="c-title">IIT Guwahati</h2>
+  <p class="c-lede">Computer Science at IIT Guwahati, and competitive programming I still keep sharp.</p>
+  <div class="c-stats"><div><b>Expert</b><span>Codeforces</span></div><div><b>4★</b><span>CodeChef</span></div></div>
+  <p class="c-links">
+    <a class="btn" href="https://codeforces.com/profile/jaiswal_abhi" target="_blank" rel="noopener">Codeforces ↗</a>
+    <a class="btn" href="https://www.codechef.com/users/abhi_18101999" target="_blank" rel="noopener">CodeChef ↗</a>
+    <a class="btn" href="https://leetcode.com/u/ajaiswal9043/" target="_blank" rel="noopener">LeetCode ↗</a>
+  </p>
+</template>

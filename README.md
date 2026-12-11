@@ -1,6 +1,6 @@
 # Jaiswal LLC portfolio
 
-A responsive static portfolio based on the supplied purple design reference, with content from [AJ-Portfolio](./AJ-Portfolio/index.html) and [Designtech CAD Services](./Designtech-CAD-Services/index.html).
+A responsive static portfolio based on the supplied purple design reference. Content originally gathered from the two source websites is now maintained independently in this project.
 
 ## Preview
 
@@ -16,12 +16,16 @@ Then visit http://localhost:4173.
 
 ## Edit
 
-- [build.mjs](./build.mjs) contains the page composition, experience cards, featured projects and lab entries. `npm run build` regenerates the HTML and copies the résumé from the source portfolio. Keep both copied source directories if rebuilding.
+- [build.mjs](./build.mjs) contains the page composition, experience cards, featured projects and lab entries. `npm run build` regenerates the HTML using only this project's own content files.
+- [content/](./content/) holds the complete case-study templates, skills, recognition and consulting capabilities as editable HTML fragments.
+- [assets/Abhishek-Jaiswal-CV.pdf](./assets/Abhishek-Jaiswal-CV.pdf) is the standalone résumé. Replace it directly when updating your CV; rebuilding leaves it unchanged.
 - [styles.css](./styles.css) controls the design and responsive layouts.
 - [site.js](./site.js) handles case-study dialogs, lab filters and navigation states.
 - [assets/portrait.png](./assets/portrait.png) is the edited portrait; the original photo is preserved.
 
 All eight original case studies are retained in full, including technical contributions and links. The lab includes the additional side projects, multilingual AI platform and writing. Project visuals are explanatory system illustrations, not product screenshots. The source portfolio’s dated relocation and visa plans are not presented as current facts.
+
+Neither the build nor the running website requires the copied AJ-Portfolio or Designtech-CAD-Services directories. They can be deleted without affecting this portfolio.
 
 ## Publish
 
